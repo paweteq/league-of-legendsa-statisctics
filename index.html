@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>League of Legends - Statystyki Graczy</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏆 League of Legends Stats</h1>
+            <p>Sprawdź statystyki swojego konta</p>
+        </header>
+
+        <div class="search-box">
+            <form id="player-form">
+                <div class="input-group">
+                    <select id="region-select" required>
+                        <option value="euw1">EUW (Europe West)</option>
+                        <option value="eun1">EUNE (Europe Nordic & East)</option>
+                        <option value="na1">NA (North America)</option>
+                        <option value="kr">KR (Korea)</option>
+                        <option value="br1">BR (Brazil)</option>
+                        <option value="la1">LAN (Latin America North)</option>
+                        <option value="la2">LAS (Latin America South)</option>
+                        <option value="oc1">OC (Oceania)</option>
+                        <option value="tr1">TR (Turkey)</option>
+                        <option value="ru">RU (Russia)</option>
+                        <option value="jp1">JP (Japan)</option>
+                    </select>
+                    <input 
+                        type="text" 
+                        id="player-name" 
+                        placeholder="Wpisz nazwę gracza..." 
+                        required
+                        autocomplete="off"
+                    >
+                    <button type="submit">Szukaj</button>
+                </div>
+            </form>
+        </div>
+
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Ładowanie statystyk...</p>
+        </div>
+
+        <div id="error-message" class="error hidden"></div>
+
+        <div id="player-stats" class="stats-container hidden">
+            <div class="player-header">
+                <div class="summoner-info">
+                    <div class="summoner-icon">
+                        <img id="profile-icon" src="" alt="Profile Icon">
+                        <div class="level-badge">
+                            <span id="summoner-level"></span>
+                        </div>
+                    </div>
+                    <div class="summoner-details">
+                        <h2 id="summoner-name"></h2>
+                        <p id="summoner-id"></p>
+                    </div>
+                </div>
+                <div class="rank-info" id="rank-info">
+                    <!-- Rank information will be inserted here -->
+                </div>
+            </div>
+
+            <div class="mastery-section" id="mastery-section">
+                <h3>🎯 Ulubione Championy</h3>
+                <div id="champion-mastery-list" class="mastery-list"></div>
+            </div>
+
+            <div class="match-history-section" id="match-history-section">
+                <h3>📊 Historia Meczów</h3>
+                <div id="match-history-list" class="match-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>⚠️ Ten plik wymaga API key od Riot Games. Użyj index-backend.html z serwerem Express (ZALECANE).</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
